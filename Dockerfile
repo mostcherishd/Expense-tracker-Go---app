@@ -24,6 +24,7 @@ RUN addgroup -S express && adduser -S express -G express
 WORKDIR /expressappdir
 
 COPY --from=builder /expressappdir/devscale_expense .
+COPY --from=builder /expressappdir/templates ./templates
 
 ENV PORT=8080
 EXPOSE 8080
